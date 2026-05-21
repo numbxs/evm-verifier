@@ -1,0 +1,37 @@
+{
+  "version": "0.1",
+  "intentId": "018f0e9c-8b7e-7f9b-8df4-5b6ef7ef2f22",
+  "domain": "example.exchange",
+  "subject": "did:pkh:eip155:1:0x1111111111111111111111111111111111111111",
+  "actionType": "asset.transfer",
+  "chainId": "1",
+  "verifyingContract": "0x2222222222222222222222222222222222222222",
+  "asset": {
+    "kind": "native",
+    "symbol": "ETH",
+    "decimals": 18
+  },
+  "amount": "50000000000000000",
+  "destination": "0x3333333333333333333333333333333333333333",
+  "nonce": "164c7e58b7f64f8c8ecf424097cb0171",
+  "createdAt": "2026-05-21T12:00:00Z",
+  "expiresAt": "2026-05-21T12:05:00Z",
+  "replayScope": {
+    "domain": "example.exchange",
+    "chainId": "1",
+    "account": "0x1111111111111111111111111111111111111111",
+    "verifyingContract": "0x2222222222222222222222222222222222222222"
+  },
+  "display": {
+    "title": "Transfer 0.05 ETH",
+    "body": "You are transferring 0.05 ETH on Ethereum to 0x3333333333333333333333333333333333333333.",
+    "criticalFields": [
+      "actionType",
+      "amount",
+      "asset",
+      "destination",
+      "chainId",
+      "expiresAt"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "version": "0.1",
+  "intentId": "018f0e9c-8b7e-7f9b-8df4-5b6ef7ef2f23",
+  "domain": "example.exchange",
+  "subject": "did:pkh:eip155:1:0x1111111111111111111111111111111111111111",
+  "actionType": "asset.transfer",
+  "chainId": "1",
+  "verifyingContract": "0x2222222222222222222222222222222222222222",
+  "asset": {
+    "kind": "erc20",
+    "contract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "symbol": "USDC",
+    "decimals": 6
+  },
+  "amount": "25000000",
+  "destination": "0x3333333333333333333333333333333333333333",
+  "nonce": "264c7e58b7f64f8c8ecf424097cb0171",
+  "createdAt": "2026-05-21T12:00:00Z",
+  "expiresAt": "2026-05-21T12:05:00Z",
+  "replayScope": {
+    "domain": "example.exchange",
+    "chainId": "1",
+    "verifyingContract": "0x2222222222222222222222222222222222222222"
+  },
+  "display": {
+    "title": "Transfer 25 USDC",
+    "body": "You are transferring 25 USDC on Ethereum to 0x3333333333333333333333333333333333333333.",
+    "criticalFields": [
+      "actionType",
+      "amount",
+      "asset",
+      "destination",
+      "chainId",
+      "expiresAt"
+    ]
+  }
+}
