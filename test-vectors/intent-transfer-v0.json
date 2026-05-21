@@ -1,0 +1,251 @@
+{
+  "version": "0.1",
+  "name": "intent-transfer-evm-v0",
+  "intent": {
+    "version": "0.1",
+    "intentId": "018f0e9c-8b7e-7f9b-8df4-5b6ef7ef2f21",
+    "domain": "example.exchange",
+    "subject": "did:pkh:eip155:1:0x1111111111111111111111111111111111111111",
+    "actionType": "asset.transfer",
+    "chainId": "1",
+    "verifyingContract": "0x2222222222222222222222222222222222222222",
+    "asset": {
+      "kind": "erc20",
+      "contract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "symbol": "USDC",
+      "decimals": 6
+    },
+    "amount": "100000000",
+    "destination": "0x3333333333333333333333333333333333333333",
+    "nonce": "0f4c7e58b7f64f8c8ecf424097cb0171",
+    "createdAt": "2026-05-21T12:00:00Z",
+    "expiresAt": "2026-05-21T12:05:00Z",
+    "replayScope": {
+      "domain": "example.exchange",
+      "chainId": "1",
+      "account": "0x1111111111111111111111111111111111111111",
+      "verifyingContract": "0x2222222222222222222222222222222222222222"
+    },
+    "display": {
+      "title": "Transfer 100 USDC",
+      "body": "You are transferring 100 USDC on Ethereum to 0x3333333333333333333333333333333333333333.",
+      "criticalFields": [
+        "actionType",
+        "amount",
+        "asset",
+        "destination",
+        "chainId",
+        "expiresAt"
+      ]
+    }
+  },
+  "eip712": {
+    "domain": {
+      "name": "IntentGuard",
+      "version": "0.1",
+      "chainId": 1,
+      "verifyingContract": "0x2222222222222222222222222222222222222222"
+    },
+    "types": {
+      "Asset": [
+        {
+          "name": "kind",
+          "type": "string"
+        },
+        {
+          "name": "contract",
+          "type": "string"
+        },
+        {
+          "name": "symbol",
+          "type": "string"
+        },
+        {
+          "name": "decimals",
+          "type": "uint16"
+        }
+      ],
+      "ReplayScope": [
+        {
+          "name": "domain",
+          "type": "string"
+        },
+        {
+          "name": "chainId",
+          "type": "uint256"
+        },
+        {
+          "name": "account",
+          "type": "string"
+        },
+        {
+          "name": "verifyingContract",
+          "type": "string"
+        }
+      ],
+      "Display": [
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "body",
+          "type": "string"
+        },
+        {
+          "name": "criticalFields",
+          "type": "string[]"
+        }
+      ],
+      "Intent": [
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "intentId",
+          "type": "string"
+        },
+        {
+          "name": "appDomain",
+          "type": "string"
+        },
+        {
+          "name": "subject",
+          "type": "string"
+        },
+        {
+          "name": "actionType",
+          "type": "string"
+        },
+        {
+          "name": "chainId",
+          "type": "uint256"
+        },
+        {
+          "name": "verifyingContract",
+          "type": "string"
+        },
+        {
+          "name": "asset",
+          "type": "Asset"
+        },
+        {
+          "name": "amount",
+          "type": "uint256"
+        },
+        {
+          "name": "destination",
+          "type": "address"
+        },
+        {
+          "name": "nonce",
+          "type": "string"
+        },
+        {
+          "name": "createdAt",
+          "type": "string"
+        },
+        {
+          "name": "expiresAt",
+          "type": "string"
+        },
+        {
+          "name": "replayScope",
+          "type": "ReplayScope"
+        },
+        {
+          "name": "display",
+          "type": "Display"
+        }
+      ]
+    },
+    "primaryType": "Intent",
+    "message": {
+      "version": "0.1",
+      "intentId": "018f0e9c-8b7e-7f9b-8df4-5b6ef7ef2f21",
+      "appDomain": "example.exchange",
+      "subject": "did:pkh:eip155:1:0x1111111111111111111111111111111111111111",
+      "actionType": "asset.transfer",
+      "chainId": "1",
+      "verifyingContract": "0x2222222222222222222222222222222222222222",
+      "asset": {
+        "kind": "erc20",
+        "contract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "symbol": "USDC",
+        "decimals": 6
+      },
+      "amount": "100000000",
+      "destination": "0x3333333333333333333333333333333333333333",
+      "nonce": "0f4c7e58b7f64f8c8ecf424097cb0171",
+      "createdAt": "2026-05-21T12:00:00Z",
+      "expiresAt": "2026-05-21T12:05:00Z",
+      "replayScope": {
+        "domain": "example.exchange",
+        "chainId": "1",
+        "account": "0x1111111111111111111111111111111111111111",
+        "verifyingContract": "0x2222222222222222222222222222222222222222"
+      },
+      "display": {
+        "title": "Transfer 100 USDC",
+        "body": "You are transferring 100 USDC on Ethereum to 0x3333333333333333333333333333333333333333.",
+        "criticalFields": [
+          "actionType",
+          "amount",
+          "asset",
+          "destination",
+          "chainId",
+          "expiresAt"
+        ]
+      }
+    }
+  },
+  "intentHash": "0xa2cc31c6b0bcaed7e180641b2e98b720f24de0af01b36a3e388d936302029767",
+  "mutations": [
+    {
+      "name": "amount",
+      "intentHash": "0xb0542f2d6a83e8f211101ba7ba024f759b51e731c3a5f29acd22134f07573367",
+      "changedFromBase": true
+    },
+    {
+      "name": "destination",
+      "intentHash": "0x8f0b2ff61103bd3b4b37fc758b127a358670c7cbfb376c16a3016b947bb7a5f9",
+      "changedFromBase": true
+    },
+    {
+      "name": "display.title",
+      "intentHash": "0xcf492b98f542921090fd3ec529a1be05fe1b48922b956d6efadea28212921846",
+      "changedFromBase": true
+    },
+    {
+      "name": "display.body",
+      "intentHash": "0x715a7cbd67c25d36786ca9d1642584e1689cd97ad2ea2312536da24b148d2564",
+      "changedFromBase": true
+    },
+    {
+      "name": "display.criticalFields",
+      "intentHash": "0x48399ef2dd47983a04cc86092a5d327cfcc95ab3fa28ef56921da369e5220fe8",
+      "changedFromBase": true
+    },
+    {
+      "name": "chainId",
+      "intentHash": "0x5c200254765250639f588b7811ea58366b47b273fe22f4ba775d45f068cbf460",
+      "changedFromBase": true
+    },
+    {
+      "name": "domain",
+      "intentHash": "0x240613742414b0d8d041d332bb2c7d479c9a24957337d654f4311ae6eccf7440",
+      "changedFromBase": true
+    },
+    {
+      "name": "expiresAt",
+      "intentHash": "0x954800beacebff2310d1b0a4bd26a274cfd67c8aa22ba55f44553bf9d72744c7",
+      "changedFromBase": true
+    },
+    {
+      "name": "nonce",
+      "intentHash": "0xf79f1f09754e85d338e2e4f9223b2f8c64469345de59e3d93c1ea20b22b60a97",
+      "changedFromBase": true
+    }
+  ]
+}
