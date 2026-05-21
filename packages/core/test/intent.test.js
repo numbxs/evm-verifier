@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
 import {
   canonicalizeIntent,
   hashIntent,
@@ -10,6 +12,8 @@ import {
 } from "../src/index.js";
 
 const ROOT_VECTOR_PATH = new URL("../../../test-vectors/intent-transfer-v0.json", import.meta.url);
+const CLI_PATH = new URL("../../../scripts/hash-intent.mjs", import.meta.url);
+const FIXTURE_DIR = new URL("../../../test-vectors/fixtures/", import.meta.url);
 
 describe("keccak256", () => {
   it("matches Ethereum Keccak-256 test vectors", () => {
@@ -182,6 +186,95 @@ describe("test vector", () => {
   });
 });
 
+describe("additional fixtures", () => {
+  it("accepts and hashes a native asset transfer", () => {
+    const intent = readFixture("native-transfer-v0.intent.json");
+    const result = validateIntent(intent);
+
+    assert.equal(result.ok, true);
+    assert.match(hashIntent(intent), /^0x[0-9a-f]{64}$/);
+    assert.equal(toEip712Intent(intent).message.asset.contract, "");
+  });
+
+  it("allows replay scope without optional account", () => {
+    const intent = readFixture("erc20-without-account-v0.intent.json");
+    const result = validateIntent(intent);
+    const typedData = toEip712Intent(intent);
+
+    assert.equal(result.ok, true);
+    assert.equal(typedData.message.replayScope.account, "");
+  });
+
+  it("rejects replay scope domain mismatch", () => {
+    const intent = readFixture("invalid-replay-domain-v0.intent.json");
+    const result = validateIntent(intent);
+
+    assert.equal(result.ok, false);
+    assert.deepEqual(result.errors.at(-1), {
+      path: "$.replayScope.domain",
+      message: "must match $.domain"
+    });
+  });
+
+  it("rejects nested unknown fields", () => {
+    const intent = readFixture("invalid-nested-unknown-v0.intent.json");
+    const result = validateIntent(intent);
+
+    assert.equal(result.ok, false);
+    assert.deepEqual(
+      result.errors
+        .filter((error) => error.message === "unknown field")
+        .map((error) => error.path)
+        .sort(),
+      ["$.asset.approvalLimit", "$.display.footer", "$.replayScope.chainFamily"].sort()
+    );
+  });
+
+  it("normalizes addresses in generated EIP-712 output", () => {
+    const intent = readFixture("address-normalization-v0.intent.json");
+    const typedData = toEip712Intent(intent);
+
+    assert.equal(typedData.message.asset.contract, "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48");
+  });
+});
+
+describe("hash-intent CLI", () => {
+  it("prints the canonical vector hash for the main fixture", () => {
+    const vector = JSON.parse(readFileSync(ROOT_VECTOR_PATH, "utf8"));
+    const result = spawnSync(process.execPath, [fileURLToPath(CLI_PATH), fileURLToPath(ROOT_VECTOR_PATH)], {
+      encoding: "utf8"
+    });
+
+    assert.equal(result.status, 0, result.stderr);
+
+    const output = JSON.parse(result.stdout);
+
+    assert.equal(output.ok, true);
+    assert.deepEqual(output.validation, { ok: true });
+    assert.equal(output.intentHash, vector.intentHash);
+    assert.deepEqual(output.eip712, vector.eip712);
+  });
+
+  it("returns validation errors for invalid fixtures", () => {
+    const result = spawnSync(
+      process.execPath,
+      [fileURLToPath(CLI_PATH), fileURLToPath(new URL("invalid-replay-domain-v0.intent.json", FIXTURE_DIR))],
+      { encoding: "utf8" }
+    );
+
+    assert.equal(result.status, 1);
+
+    const output = JSON.parse(result.stdout);
+
+    assert.equal(output.ok, false);
+    assert.ok(output.errors.some((error) => error.path === "$.replayScope.domain"));
+  });
+});
+
+function readFixture(name) {
+  return JSON.parse(readFileSync(new URL(name, FIXTURE_DIR), "utf8"));
+}
+
 function sampleIntent(overrides = {}) {
   const base = {
     version: "0.1",
@@ -226,4 +319,3 @@ const ADDRESS_ACCOUNT = "0x2222222222222222222222222222222222222222";
 const ADDRESS_A = "0x3333333333333333333333333333333333333333";
 const ADDRESS_B = "0x4444444444444444444444444444444444444444";
 const ADDRESS_USDC = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48";
-
